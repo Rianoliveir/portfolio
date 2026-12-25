@@ -32,7 +32,6 @@ if (botaoFundo && menuFundo) {
   opcoes.forEach(o => o.addEventListener("click", () => {
     const n = o.dataset.fundo;
     if (n) raiz.dataset.fundo = n; else delete raiz.dataset.fundo;
-    try { n ? localStorage.setItem("fundo", n) : localStorage.removeItem("fundo"); } catch (e) {}
     marcar(); // o menu continua aberto; fecha só ao clicar fora, no ícone de novo ou com Esc
   }));
   document.addEventListener("click", e => {
