@@ -48,7 +48,7 @@ if (player) {
   const btn = player.querySelector(".player-btn");
   const painel = player.querySelector(".player-painel");
   const frame = player.querySelector("iframe");
-  const TAM = 52, MARGEM = 12;
+  const TAM = 44, MARGEM = 6;
 
   // Playlist do player. Para trocar, mude o código abaixo (ou crie const PLAYLIST = "..." no dados.js)
   const PLAYLIST_PADRAO = "5lZbSm27uOsqC12xGVgtMq";
@@ -85,7 +85,7 @@ if (player) {
   // Restaura a posição escolhida antes
   try {
     const p = JSON.parse(localStorage.getItem("playerPos2") || "null");
-    if (p) posicionar(p.l, p.t);
+    // o player sempre começa no canto, sem usar a posição salva (evita cobrir os ícones)
   } catch (e) {}
   ajustar();
   window.addEventListener("resize", () => {
