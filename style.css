@@ -167,3 +167,6 @@ html[data-fundo] :is(.nav,.player:not(.aberto),.hero-img,.titulo-img,.contato,.p
 .nav-esq,.nav-dir{gap:22px}
 @media (max-width:640px){.nav{padding-right:57px}.nav-esq,.nav-dir{gap:16px}}
 @media (max-width:350px){.nav{padding-right:53px}.nav-esq,.nav-dir{gap:12px}}
+
+/* Celular: o ícone de música fica fixo no canto, mesmo que exista posição salva */
+@media (max-width:640px){.player{left:auto!important;right:6px!important;top:12px!important;bottom:auto!important}}
