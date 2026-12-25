@@ -50,7 +50,7 @@ if (player) {
   const TAM = 52, MARGEM = 12;
 
   // Playlist do player. Para trocar, mude o código abaixo (ou crie const PLAYLIST = "..." no dados.js)
-  const PLAYLIST_PADRAO = "2ju4wJBuf27lV4EGHZLyc4";
+  const PLAYLIST_PADRAO = "5lZbSm27uOsqC12xGVgtMq";
   const playlist = (typeof PLAYLIST !== "undefined" && PLAYLIST) || PLAYLIST_PADRAO;
   frame.dataset.src = `https://open.spotify.com/embed/playlist/${playlist}?utm_source=generator`;
 
