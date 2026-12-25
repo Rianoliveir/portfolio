@@ -120,28 +120,50 @@ html[data-fundo] .nav{background:transparent}
 .fundo-normal{background:var(--placeholder);color:var(--tinta);font:500 .72rem var(--corpo)}
 @media (max-width:640px){.fundos-menu{top:62px;left:162px}}
 
-/* ===== CABEÇALHO NO CELULAR: logo centralizado, ícones menores e alinhados ===== */
+/* ===== CABEÇALHO (computador e celular): logo à esquerda, ícones menores à direita ===== */
+.nav{grid-template-columns:auto 1fr;padding:18px 66px 18px 18px;min-height:68px;box-sizing:border-box}
+.nav .logo{grid-column:1;grid-row:1;justify-self:start}
+.nav-esq{grid-column:2;grid-row:1;justify-self:end;gap:16px}
+.nav-dir{gap:16px}
+.nav .icone{width:30px}
+.tema{width:56px;height:28px;flex:none}
+.tema .bola{top:3px;left:3px;width:22px;height:22px}
+.tema .ic{top:7px;width:14px;height:14px}
+.tema .sol{left:7px}
+.tema .lua{right:7px}
+:root[data-tema="escuro"] .tema .bola{transform:translateX(28px)}
+.player{right:12px;top:12px;width:44px;height:44px}
+.player-btn{width:44px;height:44px}
+.player-btn svg{width:28px!important;height:31px!important}
+.fundos-menu{top:60px;left:auto;right:18px}
+
 @media (max-width:640px){
-  .nav{padding:18px 12px;grid-template-columns:1fr auto 1fr;min-height:68px;box-sizing:border-box}
-  .nav .logo{grid-column:2;width:90px}
-  .nav-esq{gap:10px}
-  .nav-dir{gap:10px}
+  .nav{padding:18px 58px 18px 12px}
+  .nav .logo{width:90px}
+  .nav-esq,.nav-dir{gap:10px}
   .nav .icone{width:26px}
-  .tema{width:48px;height:24px;flex:none}
-  .tema .bola{top:3px;left:3px;width:18px;height:18px}
+  .tema{width:48px;height:24px}
+  .tema .bola{width:18px;height:18px}
   .tema .ic{top:6px;width:12px;height:12px}
   .tema .sol{left:6px}
   .tema .lua{right:6px}
   :root[data-tema="escuro"] .tema .bola{transform:translateX(24px)}
-  .player{right:6px;top:12px;width:44px;height:44px}
-  .player-btn{width:44px;height:44px}
+  .player{right:6px}
   .player-btn svg{width:26px!important;height:28px!important}
-  .fundos-menu{top:58px;left:90px}
+  .fundos-menu{right:12px}
 }
 @media (max-width:350px){
   .nav .logo{width:70px}
   .nav-esq,.nav-dir{gap:7px}
-  .tema{width:44px}
-  :root[data-tema="escuro"] .tema .bola{transform:translateX(20px)}
-  .nav .icone{width:24px}
 }
+
+/* ===== Com a foto de fundo: ícones e textos em negativo da foto ===== */
+html[data-fundo] :is(.nav,.player,.hero-img,.titulo-img,.contato,.proj-topo,.proj-desc,.proj-nav){
+  --bg:#000;--cinza:#fff;--cinza-texto:#fff;--tinta:#fff;--inverso:#fff;color:#fff}
+html[data-fundo] :is(.nav,.player:not(.aberto),.hero-img,.titulo-img,.contato,.proj-topo,.proj-desc,.proj-nav){mix-blend-mode:difference}
+
+/* Espaçamento igual entre os ícones da direita */
+.nav{padding-right:70px}
+.nav-esq,.nav-dir{gap:22px}
+@media (max-width:640px){.nav{padding-right:57px}.nav-esq,.nav-dir{gap:16px}}
+@media (max-width:350px){.nav{padding-right:53px}.nav-esq,.nav-dir{gap:12px}}

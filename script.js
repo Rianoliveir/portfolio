@@ -24,7 +24,9 @@ if (botaoFundo && menuFundo) {
   const abrir = (sim) => {
     menuFundo.classList.toggle("aberto", sim);
     botaoFundo.setAttribute("aria-expanded", String(sim));
+    if (sim) document.dispatchEvent(new Event("abriu-fundos")); // uma aba por vez
   };
+  document.addEventListener("abriu-player", () => abrir(false));
   marcar();
   botaoFundo.addEventListener("click", () => abrir(!menuFundo.classList.contains("aberto")));
   opcoes.forEach(o => o.addEventListener("click", () => {
@@ -54,9 +56,12 @@ if (player) {
   const playlist = (typeof PLAYLIST !== "undefined" && PLAYLIST) || PLAYLIST_PADRAO;
   frame.dataset.src = `https://open.spotify.com/embed/playlist/${playlist}?utm_source=generator`;
 
+  document.addEventListener("abriu-fundos", () => { if (player.classList.contains("aberto")) alternar(false); });
+
   const alternar = (abrir) => {
     const aberto = abrir ?? !player.classList.contains("aberto");
     player.classList.toggle("aberto", aberto);
+    if (aberto) document.dispatchEvent(new Event("abriu-player")); // uma aba por vez
     btn.setAttribute("aria-expanded", aberto);
     btn.setAttribute("aria-label", aberto ? "Fechar player de música" : "Abrir player de música");
     if (aberto && !frame.src) frame.src = frame.dataset.src; // só carrega o Spotify na 1ª abertura
